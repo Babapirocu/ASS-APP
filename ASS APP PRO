@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASS APP - Yapay Zeka Asistanı</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .chat-container {
+            background: white;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+        }
+        .chat-box {
+            height: 250px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            overflow-y: auto;
+            text-align: left;
+            margin-bottom: 15px;
+            background-color: #fafafa;
+        }
+        input {
+            width: 70%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 22%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <h1>🤖 ASS APP</h1>
+    <div class="chat-box" id="chatBox">
+        <p><strong>Yapay Zeka:</strong> Merhaba! Sana nasıl yardımcı olabilirim?</p>
+    </div>
+    <input type="text" id="userInput" placeholder="Mesajını yaz...">
+    <button onclick="sendMessage()">Gönder</button>
+</div>
+
+<script>
+    function sendMessage() {
+        var input = document.getElementById("userInput");
+        var message = input.value;
+        var chatBox = document.getElementById("chatBox");
+
+        if (message.trim() !== "") {
+            chatBox.innerHTML += "<p><strong>Sen:</strong> " + message + "</p>";
+            chatBox.innerHTML += "<p><strong>Yapay Zeka:</strong> Mesajını aldım: " + message + "</p>";
+            input.value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    }
+</script>
+
+</body>
+</html>
